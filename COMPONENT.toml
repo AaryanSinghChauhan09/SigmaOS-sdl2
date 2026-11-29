@@ -1,0 +1,14 @@
+[component]
+name = "SigmaOS-sdl2"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "SigmaOS SDL2 windowing/input layer integration — runtime detection and environment management"
+
+[contract]
+provides = ["sdl2"]
+depends_on = ["SigmaOS-system"]
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test --offline"

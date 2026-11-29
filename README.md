@@ -13,3 +13,16 @@ SDL2 hardware-accelerated windowing and input layer for SigmaOS
 - Structured error handling via `thiserror`
 - Deterministic Arrange-Act-Assert unit tests
 - Environment-variable configuration only (no hardcoded credentials)
+
+## Commands
+
+```sh
+usage: sigmaos-sdl2 <command> [args]
+commands:
+  info                        detected SDL2 runtime
+  env                         SDL hint environment exports
+  launch <app> [args...]      run an SDL2 application
+  config [args...]            run sdl2-config
+```
+
+Run `sigmaos-sdl2` with no arguments for usage.

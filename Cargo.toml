@@ -1,0 +1,14 @@
+[package]
+name = "sigmaos-sdl2"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS SDL2 windowing/input layer integration — runtime detection and environment management"
+
+[lib]
+name = "sigmaos_sdl2"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-sdl2"
+path = "src/main.rs"
