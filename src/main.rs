@@ -28,7 +28,12 @@ fn find_lib() -> bool {
 
 fn detect() -> Sdl2Runtime {
     let mut tools = Vec::new();
-    for name in ["sdl2-config", "sdl2-image-config", "sdl2-mixer-config", "sdl2-ttf-config"] {
+    for name in [
+        "sdl2-config",
+        "sdl2-image-config",
+        "sdl2-mixer-config",
+        "sdl2-ttf-config",
+    ] {
         if find_on_path(name).is_some() {
             tools.push(name.to_string());
         }
@@ -63,7 +68,14 @@ fn main() {
                 for t in &rt.tools {
                     println!("tool {t}: yes");
                 }
-                println!("status: {}", if rt.is_usable() { "usable" } else { "no SDL2 support detected" });
+                println!(
+                    "status: {}",
+                    if rt.is_usable() {
+                        "usable"
+                    } else {
+                        "no SDL2 support detected"
+                    }
+                );
             }
             "env" => {
                 println!("{}", rt.render_env());

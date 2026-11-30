@@ -57,7 +57,10 @@ mod tests {
     #[test]
     fn test_usable_with_config_aaa() {
         // Arrange
-        let rt = Sdl2Runtime { sdl2_config: true, ..Default::default() };
+        let rt = Sdl2Runtime {
+            sdl2_config: true,
+            ..Default::default()
+        };
         // Act & Assert
         assert!(rt.is_usable());
     }
@@ -65,7 +68,10 @@ mod tests {
     #[test]
     fn test_usable_with_lib_only_aaa() {
         // Arrange
-        let rt = Sdl2Runtime { lib_present: true, ..Default::default() };
+        let rt = Sdl2Runtime {
+            lib_present: true,
+            ..Default::default()
+        };
         // Act & Assert
         assert!(rt.is_usable());
     }
@@ -85,24 +91,41 @@ mod tests {
         // Act
         let env = rt.env_exports();
         // Assert
-        assert!(env.iter().any(|(k, v)| k == "SDL_VIDEODRIVER" && v.contains("wayland")));
-        assert!(env.iter().any(|(k, v)| k == "SDL_AUDIODRIVER" && v.contains("pipewire")));
+        assert!(env
+            .iter()
+            .any(|(k, v)| k == "SDL_VIDEODRIVER" && v.contains("wayland")));
+        assert!(env
+            .iter()
+            .any(|(k, v)| k == "SDL_AUDIODRIVER" && v.contains("pipewire")));
     }
 
     #[test]
     fn test_render_driver_only_when_usable_aaa() {
         // Arrange
-        let usable = Sdl2Runtime { sdl2_config: true, ..Default::default() };
+        let usable = Sdl2Runtime {
+            sdl2_config: true,
+            ..Default::default()
+        };
         let empty = Sdl2Runtime::default();
         // Act & Assert
-        assert!(usable.env_exports().iter().any(|(k, _)| k == "SDL_RENDER_DRIVER"));
-        assert!(!empty.env_exports().iter().any(|(k, _)| k == "SDL_RENDER_DRIVER"));
+        assert!(usable
+            .env_exports()
+            .iter()
+            .any(|(k, _)| k == "SDL_RENDER_DRIVER"));
+        assert!(!empty
+            .env_exports()
+            .iter()
+            .any(|(k, _)| k == "SDL_RENDER_DRIVER"));
     }
 
     #[test]
     fn test_summary_format_aaa() {
         // Arrange
-        let rt = Sdl2Runtime { sdl2_config: true, lib_present: false, tools: vec!["sdl2-image-config".into()] };
+        let rt = Sdl2Runtime {
+            sdl2_config: true,
+            lib_present: false,
+            tools: vec!["sdl2-image-config".into()],
+        };
         // Act
         let s = rt.summary();
         // Assert
