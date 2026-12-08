@@ -26,3 +26,7 @@ commands:
 ```
 
 Run `sigmaos-sdl2` with no arguments for usage.
+
+## See Also
+
+- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
