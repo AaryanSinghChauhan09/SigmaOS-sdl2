@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sdl2-maintenance
-description: Maintain SigmaOS-sdl2 (system): SigmaOS SDL2 windowing/input layer integration — runtime detection and environment management
+description: "Maintain SigmaOS-sdl2 (system): SigmaOS SDL2 windowing/input layer integration — runtime detection and environment management"
 ---
 
 # SigmaOS-sdl2 Maintenance & Parity Skill
