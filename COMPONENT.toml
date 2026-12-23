@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "SigmaOS SDL2 windowing/input layer integration — runtime detection and environment management"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sdl2"]
